@@ -42,4 +42,4 @@ Kết luận: Sản phẩm sử dụng model gốc để đảm bảo ổn đị
 Nhóm Greater Will 
 
 - Dương Minh Quân (Nhóm trưởng, Tech Lead)
-- Từ Vĩnh Quý (Design)
+- Từ Vĩnh Quý (Cố vấn sản phẩm)
