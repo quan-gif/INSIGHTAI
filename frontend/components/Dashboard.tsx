@@ -76,7 +76,7 @@ const getSentimentLabel = (counts: SentimentCounts): string => {
   const max = Math.max(pos, neg, neu)
   if (max === pos) return 'Tích cực'
   if (max === neg) return 'Tiêu cực'
-  return 'Trung lập'
+  return 'Hỗn hợp / Trung lập'
 }
 
 const getSentimentColor = (label: string): string => {
@@ -357,7 +357,7 @@ export default function Dashboard() {
   const chartData = [
     { name: 'Tích cực', value: positive, color: '#059669' },
     { name: 'Tiêu cực', value: negative, color: '#DC2626' },
-    { name: 'Trung lập', value: neutral, color: '#D97706' },
+    { name: 'Hỗn hợp / Trung lập', value: neutral, color: '#D97706' },
   ].filter((d) => d.value > 0)
 
   const filteredDetails =
@@ -560,7 +560,7 @@ export default function Dashboard() {
                               dataKey="neutral"
                               stroke="#D97706"
                               strokeWidth={2}
-                              name="Trung lập"
+                              name="Hỗn hợp / Trung lập"
                             />
                           </LineChart>
                         </ResponsiveContainer>
@@ -860,7 +860,7 @@ export default function Dashboard() {
               <KPICard
                 icon={<Minus className="w-5 h-5" />}
                 value={neutral}
-                label="Trung lập"
+                label="Hỗn hợp / Trung lập"
                 color="yellow"
                 percent={neuPct}
               />
@@ -1040,7 +1040,7 @@ export default function Dashboard() {
                     <option value="ALL">Tất cả</option>
                     <option value="POSITIVE">Tích cực</option>
                     <option value="NEGATIVE">Tiêu cực</option>
-                    <option value="NEUTRAL">Trung lập</option>
+                    <option value="NEUTRAL">Hỗn hợp / Trung lập</option>
                   </select>
                 </div>
               </div>
@@ -1084,7 +1084,7 @@ export default function Dashboard() {
                               ? 'Tích cực'
                               : item.sentiment === 'NEGATIVE'
                               ? 'Tiêu cực'
-                              : 'Trung lập'}
+                              : 'Hỗn hợp / Trung lập'}
                           </span>
                         </td>
                         <td className="px-4 py-3 text-center text-gray-500">
@@ -1180,6 +1180,9 @@ export default function Dashboard() {
     </div>
   )
 }
+
+
+
 
 
 
