@@ -1,0 +1,2 @@
+backend/app/models/phobert_base_finetune/*.safetensors filter=lfs diff=lfs merge=lfs -text
+backend/models/phobert_base_finetune/*.safetensors filter=lfs diff=lfs merge=lfs -text
