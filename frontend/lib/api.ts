@@ -1,5 +1,4 @@
 const API_BASE = 'http://localhost:8000'
-
 export const analyzeCSV = async (file: File) => {
   const formData = new FormData()
   formData.append('file', file)
