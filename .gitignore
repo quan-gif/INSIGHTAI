@@ -18,4 +18,6 @@ dist/
 
 # Logs
 *.log
+!data_demo/
+!data_demo/*.csv
 
