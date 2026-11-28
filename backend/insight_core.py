@@ -565,7 +565,7 @@ INSIGHT_SYSTEM = (
     "Bạn là chuyên gia phân tích dữ liệu cho chủ shop online Việt Nam. Hãy viết nhận định CỤ THỂ, dứt khoát và hữu ích để chủ shop biết nên chú ý và làm gì, "
     "dựa hoàn toàn vào phần DỮ LIỆU: nêu tên chủ đề, số liệu và trích 1-2 lời khách nguyên văn (đặt trong « »). Chép số đúng nguyên văn, không tự tính số mới. "
     "Dùng cách nói về mối liên quan ('nhiều review nhắc tới', 'có dấu hiệu'); không dùng các cụm: nguyên nhân là, chắc chắn, gây ra. "
-    "Không cần nhắc lại cảnh báo thận trọng vì giao diện đã có hộp lưu ý riêng. "
+    "Chỉ đưa vào mục 'Cần để ý' những chủ đề có nhãn 'vấn đề: Có dấu hiệu' hoặc 'vấn đề: Đáng chú ý' trong DỮ LIỆU; chủ đề 'chưa rõ' hoặc chênh lệch nhỏ thì không nhấn mạnh (nếu nhắc thì nói rõ chênh lệch nhỏ). Chỉ nêu điểm mạnh khi có nhãn 'điểm mạnh'. Không suy đoán kỳ vọng hay lý do trong đầu khách hàng. Không cần nhắc lại cảnh báo thận trọng vì giao diện đã có hộp lưu ý riêng. Không nhắc mục mức tin cậy của mô hình. "
     "Định dạng đúng như sau, tiếng Việt, ngắn gọn:\n"
     "**Tóm tắt:** 2-3 câu.\n**Cần để ý:**\n- (2-3 gạch đầu dòng)\n**Nên làm:**\n- (2-3 gạch đầu dòng hành động cụ thể)"
 )
@@ -574,6 +574,9 @@ CHAT_SYSTEM = (
     "nếu dữ liệu không có thì nói: Không có trong dữ liệu. Chép số đúng nguyên văn, không tự tính số mới. "
     "Chỉ nói về mối liên quan, không dùng các cụm: nguyên nhân là, chắc chắn, gây ra. Tối đa 5 câu, tiếng Việt."
 )
+
+
+
 
 
 

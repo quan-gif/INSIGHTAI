@@ -1,45 +1,44 @@
 # Insight AI
 
-Nền tảng SaaS phân tích cảm xúc đánh giá khách hàng cho chủ shop online Việt Nam.
+Phân tích cảm xúc đánh giá khách hàng tiếng Việt cho chủ shop online: nhận định, kế hoạch hành động và giải thích dự đoán, kèm giới hạn rõ ràng.
+Nhóm Greater Will (AI26B0015): Dương Minh Quân (nhóm trưởng), Từ Vĩnh Quý (cố vấn sản phẩm).
 
-## Cấu trúc dự án
+## Mô hình
+PhoBERT-base (vinai/phobert-base, MIT) fine-tune trên UIT-ViSFD (11.122 review điện thoại), 3 lớp: Tích cực, Tiêu cực, Hỗn hợp/Trung lập. Văn bản được tách từ bằng pyvi trước khi vào mô hình.
+Kết quả trên tập test (2.224 review): macro-F1 0,858 (khoảng tin cậy 95%: 0,842 đến 0,873), độ chính xác 0,868.
 
-- `backend/`: FastAPI backend, mô hình AI PhoBERT, tích hợp DeepSeek API
-- `frontend/`: React/Next.js dashboard
+## Cấu trúc
+- `backend/insight_core.py`: lõi xử lý Chặng 2 (kiểm tra dữ liệu, hiệu chỉnh, 3 mức tin cậy, giải thích che từ, Wilson, chủ đề, kế hoạch hành động)
+- `backend/streamlit_round2.py`: ứng dụng demo Chặng 2
+- `backend/test_insight_core.py`: 14 bài kiểm thử, không cần mô hình
+- `backend/calibration.json`: nhiệt độ T = 1,591 và hai ngưỡng 0,9 / 0,7
+- `backend/app/`: FastAPI của Chặng 1 (nạp mô hình, gọi DeepSeek)
+- `frontend/`: dashboard Next.js của Chặng 1
+- `notebooks/`: fine-tune, đánh giá, hiệu chỉnh
+- `data_demo/`: bộ review demo và đáp án
 
-## Cách chạy Backend
+## Trọng số mô hình
+Tải thư mục `phobert_base_finetune_s43` tại Google Drive:
+https://drive.google.com/drive/folders/1_RPKAdKqSJKXvpNmrPx84qfiDtYuI5U5?usp=drive_link
+rồi đặt đường dẫn vào biến môi trường `SENTIMENT_MODEL_PATH`.
 
+## Chạy lại Chặng 2
+```
 cd backend
-pip install -r requirements.txt
-cp .env.example .env
-# Điền DEEPSEEK_API_KEY vào file .env
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+pip install -r requirements.txt   # nếu lỗi FastAPI/Starlette, dùng requirements_demo_ok.txt
+cp .env.example .env              # điền DEEPSEEK_API_KEY và SENTIMENT_MODEL_PATH
+python test_insight_core.py       # phải in: Tất cả kiểm thử đạt
+python -m streamlit run streamlit_round2.py --server.port 8501
+```
 
-## Cách chạy Frontend
+## Chạy Chặng 1 (API và dashboard)
+```
+cd backend && uvicorn app.main:app --host 0.0.0.0 --port 8000
+cd frontend && npm install && npm run dev   # http://localhost:3000
+```
 
-cd frontend
-npm install
-npm run dev
-# Mở http://localhost:3000
+## Giới hạn
+Mô hình học trên review điện thoại; chưa thử với người bán hàng thật; giải thích cho biết mô hình dựa vào từ nào, không phải nguyên nhân thật. Chi tiết trong báo cáo cải tiến Chặng 2.
 
-## Công nghệ sử dụng
 
-- Backend: FastAPI, Python 3.10, PhoBERT, DeepSeek API
-- Frontend: React, Next.js, Tailwind CSS, Recharts
-- Triển khai: Docker
-## Nghiên cứu Fine-tune
 
-Thư mục `notebooks/` chứa notebook quá trình fine-tune mô hình PhoBERT với bộ dữ liệu UIT-ViSFD. Đây là nghiên cứu so sánh giữa mô hình gốc và mô hình fine-tune.
-
-Kết quả:
-- Model gốc mr4/phobert-base-vi-sentiment-analysis: 100% chính xác trên 5 review test
-- Model fine-tune: 20% chính xác trên cùng 5 review
-
-Kết luận: Sản phẩm sử dụng model gốc để đảm bảo ổn định.
-
-## Nhóm thực hiện
-
-Nhóm Greater Will 
-
-- Dương Minh Quân (Nhóm trưởng, Tech Lead)
-- Từ Vĩnh Quý (Cố vấn sản phẩm)

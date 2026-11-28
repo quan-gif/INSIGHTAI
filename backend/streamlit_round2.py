@@ -48,7 +48,7 @@ def get_deepseek():
         return None
 
 
-def ask_deepseek(system, user, max_tokens=500):
+def ask_deepseek(system, user, max_tokens=1200):
     ds = get_deepseek()
     if ds is None:
         return None, "không khởi tạo được DeepSeek"
@@ -56,6 +56,8 @@ def ask_deepseek(system, user, max_tokens=500):
         r = ds.client.chat.completions.create(
             model="deepseek-chat", temperature=0.3, max_tokens=max_tokens,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+        if r.choices[0].finish_reason == "length":      # bị cắt giữa chừng -> coi như lỗi để gọi lại ngắn hơn
+            return None, "length"
         return r.choices[0].message.content.strip(), None
     except Exception as e:   # hết tiền, mất mạng... -> không làm sập demo
         return None, str(e)[:120]
@@ -66,6 +68,9 @@ def ai_checked(system, user, pool_text):
     err = None
     for attempt in range(2):
         text, err = ask_deepseek(system, user)
+        if text is None and err == "length":
+            user += "\n\nBản trước bị dài quá nên bị cắt. Viết ngắn hơn, tối đa 150 từ."
+            continue
         if text is None:
             return None, "error:" + (err or "")
         problems = ic.validate_ai(text, pool_text)
@@ -297,6 +302,8 @@ with tab3:
 - Chủ đề dùng từ điển từ khóa, chưa kiểm định; tỷ lệ theo chủ đề là mối liên quan, không phải nguyên nhân.
 - Khuyến nghị chỉ để tham khảo; chưa có thử nghiệm với người bán hàng thật.
 """)
+
+
 
 
 
